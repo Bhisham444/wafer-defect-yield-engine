@@ -1,5 +1,9 @@
 import json
+import os
 from pathlib import Path
+
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
 
 import matplotlib
 matplotlib.use("Agg")
@@ -9,6 +13,8 @@ import pandas as pd
 import seaborn as sns
 import streamlit as st
 import torch
+
+torch.set_num_threads(1)
 
 from model import CLASS_NAMES, ROOT_CAUSE_MAP, WaferCNN, compute_ewma, predict_with_gradcam
 
